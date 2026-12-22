@@ -1,0 +1,11 @@
+name: trigger on pull request
+on:
+  pull_request:
+    branches:
+      - main
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checking the pr against the branch
+        run: echo " PR check running for branch ${{ github.ref_name }} "
