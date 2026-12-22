@@ -8,4 +8,11 @@ jobs:
         uses: actions/checkout@v4
       - name: print the message
         run: echo " Hello from Github actions!"
-
+      - name: print the curremt date and time
+        run: date
+      - name: print the current branch
+        run: echo  "$Github_ref"
+      - name: listing down the files
+        run: ls
+      - name: operating system
+        run: echo "$ runner_os"
