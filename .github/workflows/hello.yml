@@ -1,1 +1,11 @@
+name: hello worflow
+on: push
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: get the code"
+        uses: actions/checkout@v4
+      - name: print the message
+        run: echo " Hello from Github actions!"
 
