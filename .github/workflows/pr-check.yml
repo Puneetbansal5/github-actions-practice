@@ -2,7 +2,7 @@ name: trigger on pull request
 on:
   pull_request:
     branches:
-      - feature-branch
+      - main
 jobs:
   check:
     runs-on: ubuntu-latest
