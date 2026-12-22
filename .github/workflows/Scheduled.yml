@@ -1,0 +1,11 @@
+name: scheduled crons
+on:
+  push:
+  schedule:
+    - cron: ' 0 9 * * 1 '
+jobs:
+  schedule-jobs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: setting upa scheduled jobs
+        run: echo " cron jobs "
