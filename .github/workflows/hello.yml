@@ -15,4 +15,4 @@ jobs:
       - name: listing down the files
         run: ls
       - name: operating system
-        run: echo "$ RUNNER_OS"
+        run: echo "$RUNNER_OS"
