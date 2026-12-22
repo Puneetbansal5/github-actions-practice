@@ -16,3 +16,5 @@ jobs:
         run: ls
       - name: operating system
         run: echo "$RUNNER_OS"
+      - name: adding a step that will fail
+        run: exit 1
