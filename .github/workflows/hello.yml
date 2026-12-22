@@ -11,8 +11,8 @@ jobs:
       - name: print the curremt date and time
         run: date
       - name: print the current branch
-        run: echo  "$Github_ref"
+        run: echo  "$GITHUB_REF"
       - name: listing down the files
         run: ls
       - name: operating system
-        run: echo "$ runner_os"
+        run: echo "$ RUNNER_OS"
