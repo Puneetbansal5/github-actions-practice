@@ -6,13 +6,14 @@ jobs:
   job-level:
     runs-on: ubuntu-latest
     env:
-      environment: staging
+      ENVIRONMENT: staging
     steps:
       - name: print the version
         env:
           version: 1.0.0
         run: |
-          echo "APP_NAME:$(APP_NAME)"
+          echo "APP_NAME: $APP_NAME"
+          echo "env: $ENVIRONMENT"
 
 
 
