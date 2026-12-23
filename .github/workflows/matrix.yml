@@ -11,4 +11,4 @@ jobs:
         with:
           python-version: ${{ matrix.python-versions }}
       - name: check python versions
-        run: python -c " import sys; print (sys.version) "
+        run: python -c "import sys; print(sys.version)"
