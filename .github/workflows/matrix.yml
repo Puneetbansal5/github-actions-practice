@@ -1,0 +1,14 @@
+name: matrix
+on: push
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-versions: [ "3.10","3.11","3.12" ]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-versions }}
+      - name: check python versions
+        run: python -c " import sys; print (sys.version) "

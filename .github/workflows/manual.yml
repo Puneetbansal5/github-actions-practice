@@ -1,9 +1,0 @@
-name: workflow-dispatch
-on:
-  workflow_dispatch:
-jobs:
-  workflows:
-    runs-on: ubuntu-latest
-    steps:
-      - name: workflow-dispatch
-        run: echo "mannual trigger"
