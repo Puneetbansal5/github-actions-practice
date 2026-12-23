@@ -10,10 +10,16 @@ jobs:
     steps:
       - name: print the version
         env:
-          version: 1.0.0
+          VERSION: 1.0.0
         run: |
           echo "APP_NAME: $APP_NAME"
           echo "env: $ENVIRONMENT"
+          echo "version: $VERSION"
+
+      - name: print github context varaibales
+        run: |
+          echo "github commit sh: ${{ github.sha }}"
+          echo "github actor: ${{ github.actor }}"
 
 
 
