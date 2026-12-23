@@ -1,0 +1,8 @@
+name: hosted_runners
+on: push
+jobs:
+  os_first:
+    runs-on: ubuntu-latest
+    steps:
+      - name: print the name of os_version
+        run: echo "$RUNNER_OS"
