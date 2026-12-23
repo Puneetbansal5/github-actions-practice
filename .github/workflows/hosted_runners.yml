@@ -1,8 +1,31 @@
-name: hosted_runners
+name: GitHub-Hosted Runners
 on: push
+
 jobs:
-  os_first:
+  ubuntu-job:
     runs-on: ubuntu-latest
     steps:
-      - name: print the name of os_version
-        run: echo "$RUNNER_OS"
+      - name: Print system info (Ubuntu)
+        run: |
+          echo "OS: $RUNNER_OS ($(uname -s))"
+          echo "Hostname: $(hostname)"
+          echo "User: $(whoami)"
+
+  windows-job:
+    runs-on: windows-latest
+    steps:
+      - name: Print system info (Windows)
+        run: |
+          echo "OS: $env:RUNNER_OS ($env:OS)"
+          echo "Hostname: $(hostname)"
+          echo "User: $(whoami)"
+
+  macos-job:
+    runs-on: macos-latest
+    steps:
+      - name: Print system info (macOS)
+        run: |
+          echo "OS: $RUNNER_OS ($(uname -s))"
+          echo "Hostname: $(hostname)"
+          echo "User: $(whoami)"
+
