@@ -1,0 +1,17 @@
+name: CI-Tets
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout the code
+        uses: actions/checkout@v4
+      - name: install python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: install dependencies
+        run: pip install -r requirements.txt
+      - name: run test script 
+        run: python3 check_data.py
+
