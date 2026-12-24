@@ -1,6 +1,6 @@
 import sys
 
-status = "OK"
+status = "broken"
 if status != "OK":
     print("Check failed!")
     sys.exit(1)
