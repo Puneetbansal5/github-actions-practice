@@ -1,10 +1,28 @@
-name: pr-lifecycle
+name: PR Lifecycle
+
 on:
-  pull_request: 
+  pull_request:
     types: [opened, synchronize, reopened, closed]
+
 jobs:
-  print-jobs:
+  pr-lifecycle:
     runs-on: ubuntu-latest
     steps:
-      - name: print event type fired
-        run: echo "event type which fired is:${{ github.event.action }}"
+      - name: Print PR lifecycle details
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          echo "Event type fired: ${{ github.event.action }}"
+          echo "PR title: $PR_TITLE"
+          echo "PR author: ${{ github.event.pull_request.user.login }}"
+          echo "Source branch: $HEAD_REF"
+          echo "Target branch: $BASE_REF"
+
+      - name: Run on merged PR
+        if: ${{ github.event.action == 'closed' && github.event.pull_request.merged == true }}
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+        run: echo "PR was merged! Deploying changes from $HEAD_REF into $BASE_REF..."
