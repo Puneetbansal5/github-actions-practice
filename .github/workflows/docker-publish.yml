@@ -1,7 +1,10 @@
 name: docker-publish
 on:
   push:
+    branches: ['**']
+  pull_request:
     branches: [main]
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -10,6 +13,7 @@ jobs:
         uses: actions/checkout@v4
       - name: docker log
         uses: docker/login-action@v4
+        if: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
         with:
             username: ${{ vars.DOCKERHUB_USERNAME }}
             password: ${{ secrets.DOCKERHUB_TOKEN }}
@@ -20,10 +24,11 @@ jobs:
 
       - name: docker build and push
         uses: docker/build-push-action@v5
+        if: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
         with:
           context: .
           push: true
           tags: |
             ${{ vars.DOCKERHUB_USERNAME }}/github-prac1:latest
-            ${{ vars.DOCKERHUB_USERNAME }}/github-prac1:sha-${{ steps.ver.outputs.sha-short}}
+            ${{ vars.DOCKERHUB_USERNAME }}/github-prac1:sha-${{ steps.ver.outputs.sha_short}}
 
