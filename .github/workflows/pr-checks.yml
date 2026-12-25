@@ -1,0 +1,64 @@
+name: PR Validation Checks
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  file-size-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check for files larger than 1 MB in PR
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch origin "$BASE_REF"
+          LARGE_FILES=$(git diff --name-only --diff-filter=ACM "origin/$BASE_REF"...HEAD | while IFS= read -r file; do
+            if [[ -f "$file" ]]; then
+              SIZE=$(stat -c%s "$file")
+              if (( SIZE > 1048576 )); then
+                echo "$file (${SIZE} bytes)"
+              fi
+            fi
+          done)
+
+          if [[ -n "$LARGE_FILES" ]]; then
+            echo "::error::The following files in this PR exceed 1 MB (1048576 bytes):"
+            echo "$LARGE_FILES"
+            exit 1
+          fi
+
+          echo "All files in this PR are under 1 MB."
+
+  branch-name-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate PR branch name
+        env:
+          BRANCH_NAME: ${{ github.head_ref }}
+        run: |
+          if [[ "$BRANCH_NAME" =~ ^(feature|fix|docs)/.+ ]]; then
+            echo "Valid branch name: $BRANCH_NAME"
+          else
+            echo "::error::Invalid branch name '$BRANCH_NAME'. Branch must match feature/*, fix/*, or docs/*."
+            exit 1
+          fi
+
+  pr-body-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check PR description is not empty
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if [[ -z "${PR_BODY//[[:space:]]/}" ]]; then
+            echo "::warning::PR description is empty. Please add context explaining your changes."
+          else
+            echo "PR description is provided."
+          fi
+
