@@ -1,0 +1,10 @@
+name: pr-lifecycle
+on:
+  pull_request: 
+    types: [opened, synchronize, reopened, closed]
+jobs:
+  print-jobs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: print event type fired
+        run: echo "event type which fired is:${GITHUB_EVENT_ACTION}"
