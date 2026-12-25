@@ -9,7 +9,7 @@ jobs:
       - name: check out the code
         uses: actions/checkout@v4
       - name: docker log
-        uses: docker/login-actions@v
+        uses: docker/login-actions@v4
         with:
             username: ${{ vars.DOCKERHUB_USERNAME }}
             Password: ${{ secrets.DOCKERHUB_TOKEN }}
