@@ -1,0 +1,39 @@
+name: workflow-call
+on:
+  workflow_call:
+    inputs:
+      app_name:
+        description: name of the app
+        required: true
+        type: string
+
+
+      environment:
+        description: diff system environments
+        default: staging
+        required: false
+        type: string
+
+
+    secrets:
+        DOCKERHUB_TOKEN:
+          required: true
+
+jobs:
+  workflow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout the code
+        uses: actions/checkout@v4
+      - name: print the variables
+        run : echo " building:${{ inputs.app_name }} for ${{ inputs.environment }}" 
+      - name: docker token value set
+        env:
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+          
+        run: |
+          if [[ -n "$DOCKERHUB_TOKEN" ]]; then
+           echo " Docker token is set: true"
+          else
+           echo " docker token is set: false"
+          fi
