@@ -18,6 +18,10 @@ on:
     secrets:
         DOCKERHUB_TOKEN:
           required: true
+    outputs:
+      build_version:
+        description: passing the value of build version over here
+        value: $ {{ jobs.workflow.outputs.build_version }}
 
 jobs:
   workflow:
@@ -32,8 +36,12 @@ jobs:
           DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
           
         run: |
-          if [[ -n "$DOCKERHUB_TOKEN" ]]; then
-           echo " Docker token is set: true"
+          if [[ -n "$DOCKERHUB_TOKEN" ]]; then echo " Docker token is set:
+            true"
           else
            echo " docker token is set: false"
           fi
+
+      - name: generating the version
+        id: ver
+        run: echo "Build_version=v1.0-${GITHUB.SHA::7}"> "$GITHUB_OUTPUT"

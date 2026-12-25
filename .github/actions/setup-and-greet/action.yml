@@ -1,0 +1,26 @@
+name: customer composeite action
+
+
+description: printing the current date and od
+
+inputs:
+  name:
+    description:
+      required: true
+      type: string
+
+
+  language: 
+    description: language
+    required: true
+    default: en
+
+runs:
+  using: composite
+  steps:
+    - run: echo "${{ inputs.name }}
+      shell: bash
+    - run: echo "$date" && "$RUNNER_OS"
+      shell: bash
+
+
