@@ -26,6 +26,8 @@ on:
 jobs:
   workflow:
     runs-on: ubuntu-latest
+    outputs:
+      build_version: ${{ steps.ver.outputs.build_version }}
     steps:
       - name: checkout the code
         uses: actions/checkout@v4
