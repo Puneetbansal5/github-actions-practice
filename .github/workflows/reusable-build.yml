@@ -21,7 +21,7 @@ on:
     outputs:
       build_version:
         description: passing the value of build version over here
-        value: $ {{ steps.ver.outputs.build_version }}
+        value: ${{ jobs.workflow.outputs.build_version }}
 
 jobs:
   workflow:
