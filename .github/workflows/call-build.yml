@@ -16,4 +16,4 @@ jobs:
     needs: call-workflows
     steps:
       - name: print the build version
-        run: echo "build version is :${{ needs.call-workflows.outputs.build_version}}"    
+        run: echo "build version is :${{ needs.call-workflows.outputs.build_version }}"    
