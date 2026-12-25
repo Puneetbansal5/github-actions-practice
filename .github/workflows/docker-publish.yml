@@ -3,27 +3,21 @@ on:
   push:
     branches: [main]
 jobs:
-  docker-build:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: get the code
+      - name: check out the code
         uses: actions/checkout@v4
-
-      - name: image tage with short commit message
-        id: vars
-        run: echo "sha_short=${GITHUB_SHA::7}">> "$GITHUB_OUTPUT"
-
-      - name: docker-login
-        uses: docker/login-action@v4
+      - name: docker log
+        uses: docker/login-actions@v
         with:
-          username: ${{ vars.DOCKERHUB_USERNAME }}
-          password: ${{  secrets.DOCKERHUB_TOKEN}}
-      - name: docker build image and tag
+            username: ${{ vars.DOCKERHUB_USERNAME }}
+            Password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: docker build and push
         uses: docker/build-push-action@v5
         with:
           context: .
-          push: true
-          tags: |
-            ${{ vars.DOCKERHUB_USERNAME }}/github-actions-practice:latest
-            ${{ vars.DOCKERHUB_USERNAME }}/github-actions-practice:sha-${{ steps.vars.outputs.sha_short }}  
-      
+          push: false
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/github-prac1:latest
+
