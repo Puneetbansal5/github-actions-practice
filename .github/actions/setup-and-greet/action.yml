@@ -1,0 +1,38 @@
+name: Setup and Greet
+description: Prints a localized greeting, current date, and runner OS
+
+inputs:
+  name:
+    description: Name of the person to greet
+    required: true
+  language:
+    description: Language code for greeting (en, es, hi, fr)
+    required: false
+    default: en
+
+outputs:
+  greeted:
+    description: Indicates whether the greeting succeeded
+    value: ${{ steps.greet_step.outputs.greeted }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Print greeting
+      id: greet_step
+      shell: bash
+      run: |
+        case "${{ inputs.language }}" in
+          es) echo "Hola, ${{ inputs.name }}!" ;;
+          hi) echo "Namaste, ${{ inputs.name }}!" ;;
+          fr) echo "Bonjour, ${{ inputs.name }}!" ;;
+          *)  echo "Hello, ${{ inputs.name }}!" ;;
+        esac
+        echo "greeted=true" >> "$GITHUB_OUTPUT"
+
+    - name: Print date and runner OS
+      shell: bash
+      run: |
+        echo "Current date: $(date)"
+        echo "Runner OS: $RUNNER_OS"
+

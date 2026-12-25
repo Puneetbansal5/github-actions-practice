@@ -1,0 +1,19 @@
+name: Use Composite Action
+on: push
+
+jobs:
+  greet-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run custom greeting action
+        id: my_greet
+        uses: ./.github/actions/setup-and-greet
+        with:
+          name: "Puneet"
+          language: "hi"
+
+      - name: Verify action output
+        run: echo "Was user greeted? ${{ steps.my_greet.outputs.greeted }}"
