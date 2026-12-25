@@ -44,4 +44,4 @@ jobs:
 
       - name: generating the version
         id: ver
-        run: echo "Build_version=v1.0-${GITHUB.SHA::7}"> "$GITHUB_OUTPUT"
+        run: echo "Build_version=v1.0-${GITHUB_SHA::7}"> "$GITHUB_OUTPUT"
