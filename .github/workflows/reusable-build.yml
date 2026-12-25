@@ -21,7 +21,7 @@ on:
     outputs:
       build_version:
         description: passing the value of build version over here
-        value: $ {{ jobs.workflow.outputs.build_version }}
+        value: $ {{ steps.ver.outputs.build_version }}
 
 jobs:
   workflow:
@@ -44,4 +44,4 @@ jobs:
 
       - name: generating the version
         id: ver
-        run: echo "Build_version=v1.0-${GITHUB_SHA::7}"> "$GITHUB_OUTPUT"
+        run: echo "build_version=v1.0-${GITHUB_SHA::7}"> "$GITHUB_OUTPUT"
